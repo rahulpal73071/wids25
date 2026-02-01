@@ -1,42 +1,166 @@
-# Blockchain-Integrated Fraud Detection System
+🔐 Blockchain-Integrated Fraud Detection System
 
-This project is a decentralized application (dApp) that combines Machine Learning with Blockchain technology to detect and immutably record fraudulent Ethereum transactions.
+A decentralized fraud detection dApp that fuses Machine Learning with Blockchain technology to identify and immutably record fraudulent Ethereum transactions.
 
-Overview
+This system not only predicts whether a transaction is fraudulent but also stores the prediction permanently on the Ethereum blockchain, ensuring transparency, trust, and tamper-proof auditability.
 
-The system processes transaction data using a Random Forest classifier to predict whether a transaction is "Fraud" (Error) or "Legit". To ensure transparency and prevent tampering, the prediction result and a hash of the transaction data are stored permanently on the Ethereum blockchain.
+🚀 Project Overview
 
-Key Features
+The application analyzes Ethereum transaction data using a Random Forest classifier to classify transactions as:
 
-* **Machine Learning:** Random Forest model trained on Ethereum transaction data.
-* **Blockchain Integration:** Stores prediction history on-chain using a custom Solidity smart contract.
-* **Immutable Registry:** Prevents tampering with past fraud detection records.
-* **FastAPI Backend:** Provides a REST API to accept transaction data and trigger blockchain events.
-* **PCA Implementation:** Includes a custom Principal Component Analysis (PCA) algorithm built from scratch (Week 1 Assignment).
+✅ Legitimate
 
-Tech Stack
+❌ Fraudulent (Error)
 
-* **Language:** Python 3.x, Solidity (v0.8.0)
-* **ML Libraries:** Scikit-learn, Pandas, NumPy
-* **Backend:** FastAPI, Uvicorn, Pydantic
-* **Blockchain:** Web3.py, Ganache (Local Testnet), Remix IDE
+To prevent post-prediction manipulation, the system records:
 
-Project Structure
+A hash of the transaction data
 
-```text
+The fraud prediction result
+
+on the Ethereum blockchain via a custom Solidity smart contract.
+
+✨ Key Highlights
+🤖 Machine Learning
+
+Random Forest model trained on Ethereum transaction datasets
+
+Efficient handling of high-dimensional transaction features
+
+Includes PCA from scratch (academic implementation)
+
+⛓ Blockchain Integration
+
+Custom Solidity smart contract for fraud record storage
+
+Immutable on-chain registry of predictions
+
+Deployed and tested using Ganache local testnet
+
+🔒 Security & Transparency
+
+Fraud detection history cannot be altered once recorded
+
+Ensures trust between off-chain ML predictions and on-chain storage
+
+⚡ Backend API
+
+FastAPI-based REST service
+
+Accepts transaction data and triggers blockchain writes
+
+Clean API schema using Pydantic models
+
+🧠 System Architecture (High Level)
+User Transaction
+       ↓
+Machine Learning Model (Random Forest)
+       ↓
+Fraud Prediction
+       ↓
+Transaction Hash + Prediction
+       ↓
+Ethereum Smart Contract (Immutable Storage)
+
+🛠 Tech Stack
+Programming Languages
+
+Python 3.x
+
+Solidity (v0.8.0)
+
+Machine Learning
+
+Scikit-learn
+
+Pandas
+
+NumPy
+
+Backend
+
+FastAPI
+
+Uvicorn
+
+Pydantic
+
+Blockchain
+
+Web3.py
+
+Ganache (Local Ethereum Testnet)
+
+Remix IDE
+
+📂 Project Structure
 /
 ├── backend/
-│   ├── data/                 # Dataset folder
-│   ├── models/               # Saved ML models (.pkl files)
-│   ├── train_model.py        # Script to train and save the ML model
-│   └── main.py               # FastAPI server for fraud detection
+│   ├── data/                 # Ethereum transaction dataset
+│   ├── models/               # Trained ML models (.pkl)
+│   ├── train_model.py        # Model training & serialization
+│   └── main.py               # FastAPI fraud detection service
 │
 ├── blockchain/
-│   └── FraudRegistry.sol     # Solidity Smart Contract
+│   └── FraudRegistry.sol     # Solidity smart contract
 │
 ├── assignments/
 │   └── week1_pca/
-│       └── pca_scratch.py    # PCA implementation from scratch (Week 1)
+│       └── pca_scratch.py    # PCA implemented from scratch
 │
 ├── requirements.txt          # Python dependencies
 └── README.md                 # Project documentation
+
+🧪 Machine Learning Workflow
+
+Load Ethereum transaction dataset
+
+Apply preprocessing and feature selection
+
+Train Random Forest classifier
+
+Save trained model for inference
+
+Perform real-time fraud prediction via API
+
+📦 Blockchain Workflow
+
+Generate hash of transaction data
+
+Predict fraud status off-chain
+
+Send hash + prediction to smart contract
+
+Store record immutably on Ethereum
+
+📚 Academic Component
+
+Custom PCA implementation written completely from scratch
+
+Demonstrates understanding of:
+
+Covariance matrix
+
+Eigenvalues & eigenvectors
+
+Dimensionality reduction without libraries
+
+🎯 Use Cases
+
+Ethereum fraud analysis systems
+
+Financial compliance and auditing
+
+Secure ML result verification
+
+Academic blockchain + ML integration projects
+
+🧩 Future Improvements
+
+Deploy smart contract on public testnets (Sepolia / Goerli)
+
+Add real-time transaction streaming
+
+Improve model accuracy with deep learning
+
+Frontend dashboard for visualization
